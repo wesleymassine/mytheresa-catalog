@@ -8,8 +8,11 @@ import (
 	"gorm.io/gorm"
 )
 
-// ErrNotFound is returned when a product does not exist.
+// ErrNotFound is returned when a requested record does not exist.
 var ErrNotFound = errors.New("record not found")
+
+// ErrConflict is returned when a record violates a unique constraint.
+var ErrConflict = errors.New("record already exists")
 
 // ProductFilter holds the parameters for querying products.
 type ProductFilter struct {

@@ -3,6 +3,7 @@ package categories
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 
 	"github.com/mytheresa/go-hiring-challenge/app/api"
@@ -80,8 +81,13 @@ func (h *Handler) HandleCreate(w http.ResponseWriter, r *http.Request) {
 		Code: req.Code,
 		Name: req.Name,
 	})
-	
+
 	if err != nil {
+		if errors.Is(err, models.ErrConflict) {
+			api.ErrorResponse(w, http.StatusConflict, "category with this code already exists")
+			return
+		}
+		
 		api.ErrorResponse(w, http.StatusInternalServerError, "failed to create category")
 		return
 	}
