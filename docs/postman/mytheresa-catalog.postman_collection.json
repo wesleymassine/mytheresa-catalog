@@ -1,0 +1,551 @@
+{
+  "info": {
+    "_postman_id": "a244e88a-0ecd-4760-8521-17ba9612d06e",
+    "name": "mytheresa-catalog",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "5553578",
+    "_collection_link": "https://go.postman.co/collection/5553578-a244e88a-0ecd-4760-8521-17ba9612d06e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "product with pagination",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8484/catalog?limit=3&offset=0",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8484",
+          "path": [
+            "catalog"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "3"
+            },
+            {
+              "key": "offset",
+              "value": "0"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "product with pagination",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8484/catalog?limit=3&offset=0",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8484",
+              "path": [
+                "catalog"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "3"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 29 Apr 2026 18:48:38 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "186"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"total\": 8,\n    \"products\": [\n        {\n            \"code\": \"PROD001\",\n            \"price\": 10.99,\n            \"category\": \"Clothing\"\n        },\n        {\n            \"code\": \"PROD004\",\n            \"price\": 15,\n            \"category\": \"Clothing\"\n        },\n        {\n            \"code\": \"PROD007\",\n            \"price\": 18.2,\n            \"category\": \"Clothing\"\n        }\n    ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "filter by category",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8484/catalog?category=shoes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8484",
+          "path": [
+            "catalog"
+          ],
+          "query": [
+            {
+              "key": "category",
+              "value": "shoes"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "filter by category",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8484/catalog?category=shoes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8484",
+              "path": [
+                "catalog"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "shoes"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 29 Apr 2026 18:48:41 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "127"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"total\": 2,\n    \"products\": [\n        {\n            \"code\": \"PROD002\",\n            \"price\": 12.49,\n            \"category\": \"Shoes\"\n        },\n        {\n            \"code\": \"PROD006\",\n            \"price\": 5.5,\n            \"category\": \"Shoes\"\n        }\n    ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "filter by price",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8484/catalog?priceLessThan=10",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8484",
+          "path": [
+            "catalog"
+          ],
+          "query": [
+            {
+              "key": "priceLessThan",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "filter by price",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8484/catalog?priceLessThan=10",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8484",
+              "path": [
+                "catalog"
+              ],
+              "query": [
+                {
+                  "key": "priceLessThan",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 29 Apr 2026 18:48:44 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "189"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"total\": 3,\n    \"products\": [\n        {\n            \"code\": \"PROD006\",\n            \"price\": 5.5,\n            \"category\": \"Shoes\"\n        },\n        {\n            \"code\": \"PROD003\",\n            \"price\": 8.75,\n            \"category\": \"Accessories\"\n        },\n        {\n            \"code\": \"PROD008\",\n            \"price\": 9.99,\n            \"category\": \"Accessories\"\n        }\n    ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "product not found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8484/catalog/PROD999",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8484",
+          "path": [
+            "catalog",
+            "PROD999"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "product not found",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8484/catalog/PROD999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8484",
+              "path": [
+                "catalog",
+                "PROD999"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 29 Apr 2026 18:48:47 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "30"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"error\": \"product not found\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "product details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8484/catalog/PROD001",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8484",
+          "path": [
+            "catalog",
+            "PROD001"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "product details",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8484/catalog/PROD001",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8484",
+              "path": [
+                "catalog",
+                "PROD001"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 29 Apr 2026 18:48:49 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "221"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"code\": \"PROD001\",\n    \"price\": 10.99,\n    \"category\": \"Clothing\",\n    \"variants\": [\n        {\n            \"sku\": \"SKU001A\",\n            \"name\": \"Variant A\",\n            \"price\": 11.99\n        },\n        {\n            \"sku\": \"SKU001B\",\n            \"name\": \"Variant B\",\n            \"price\": 10.99\n        },\n        {\n            \"sku\": \"SKU001C\",\n            \"name\": \"Variant C\",\n            \"price\": 10.99\n        }\n    ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "product categories",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8484/categories",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8484",
+          "path": [
+            "categories"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "product categories",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8484/categories",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8484",
+              "path": [
+                "categories"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 29 Apr 2026 18:48:52 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "175"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"categories\": [\n        {\n            \"code\": \"clothing\",\n            \"name\": \"Clothing\"\n        },\n        {\n            \"code\": \"shoes\",\n            \"name\": \"Shoes\"\n        },\n        {\n            \"code\": \"accessories\",\n            \"name\": \"Accessories\"\n        },\n        {\n            \"code\": \"electronics\",\n            \"name\": \"Electronics\"\n        }\n    ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "categories validation",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"code\": \"\",\n    \"name\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8484/categories",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8484",
+          "path": [
+            "categories"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "categories validation",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"code\": \"\",\n    \"name\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8484/categories",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8484",
+              "path": [
+                "categories"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 29 Apr 2026 18:48:54 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "39"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"error\": \"code and name are required\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "create category",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"code\": \"electronics\",\n    \"name\": \"Electronics\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8484/categories",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8484",
+          "path": [
+            "categories"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "create category",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"code\": \"electronics\",\n    \"name\": \"Electronics\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8484/categories",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8484",
+              "path": [
+                "categories"
+              ]
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 29 Apr 2026 18:48:56 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "51"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"error\": \"category with this code already exists\"\n}"
+        }
+      ]
+    }
+  ]
+}
