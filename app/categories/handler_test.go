@@ -15,9 +15,8 @@ import (
 
 // mockCategoryRepo implements CategoryRepository for testing.
 type mockCategoryRepo struct {
-	categories  []models.Category
+	categories []models.Category
 	getAllErr   error
-	created    models.Category
 	createErr  error
 }
 

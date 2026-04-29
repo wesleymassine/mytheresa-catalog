@@ -96,8 +96,7 @@ func (h *Handler) HandleGet(w http.ResponseWriter, r *http.Request) {
 
 func parseFilter(r *http.Request) (models.ProductFilter, error) {
 	filter := models.ProductFilter{
-		Offset: 0,
-		Limit:  10,
+		Limit: 10,
 	}
 
 	if raw := r.URL.Query().Get("offset"); raw != "" {
