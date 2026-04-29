@@ -65,9 +65,13 @@ func (r *ProductsRepository) GetProductByCode(ctx context.Context, code string) 
 		Where("code = ?", code).
 		First(&product).Error
 
-	if errors.Is(err, gorm.ErrRecordNotFound) {
-		return nil, ErrNotFound
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, ErrNotFound
+		}
+
+		return nil, err
 	}
 
-	return &product, err
+	return &product, nil
 }
