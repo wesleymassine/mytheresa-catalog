@@ -36,11 +36,12 @@ func main() {
 
 	// Initialize handlers
 	prodRepo := models.NewProductsRepository(db)
-	cat := catalog.NewCatalogHandler(prodRepo)
+	catalogHandler := catalog.NewHandler(prodRepo)
 
 	// Set up routing
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /catalog", cat.HandleGet)
+	mux.HandleFunc("GET /catalog", catalogHandler.HandleList)
+	mux.HandleFunc("GET /catalog/{code}", catalogHandler.HandleGet)
 
 	// Set up the HTTP server
 	srv := &http.Server{
